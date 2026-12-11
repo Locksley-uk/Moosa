@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Business Premier account overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="vendor/morphdom-umd.min.js"></script>
+<script src="runtime.js"></script>
+</head>
+<body>
+<template id="dc-tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDF0EC;font-family:'Instrument Sans',system-ui,sans-serif;color:#10231F}
+a{color:#10231F}a:hover{color:#6B5A2B}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A58;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height:100%;background:#EDF0EC">
+<!-- top bar -->
+<div style="background:#10231F;color:#F3EFE3">
+<div style="max-width:1240px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;align-items:baseline;gap:12px">
+<span style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;letter-spacing:.02em">Halden &amp; Rowe</span>
+<span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#D4BC84">Business Premier</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:14px">
+<a href="#overview" style="color:#F3EFE3;text-decoration:none;border-bottom:1px solid #D4BC84;padding-bottom:2px">Accounts</a>
+<a href="#overview" style="color:#C9D3CE;text-decoration:none">Payments</a>
+<a href="#overview" style="color:#C9D3CE;text-decoration:none">Team and cards</a>
+<a href="#overview" style="color:#C9D3CE;text-decoration:none">Lending</a>
+<a href="#overview" style="color:#C9D3CE;text-decoration:none">Messages</a>
+<span style="width:36px;height:36px;border-radius:50%;background:#D4BC84;color:#10231F;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">EH</span>
+</div>
+</div>
+</div>
+
+<div id="overview" style="max-width:1240px;margin:0 auto;padding:40px 24px 56px;display:flex;flex-direction:column;gap:24px">
+
+<!-- greeting -->
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:13px;color:#4F605A">Friday 11 December 2026</span>
+<h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:46px;line-height:1.05">Good morning, Ms Harlow</h1>
+<span style="font-size:14px;color:#4F605A">Calloway &amp; Finch Studio Ltd · Director · Full access</span>
+</div>
+<span style="font-size:13px;color:#4F605A">Last signed in today at 08:42</span>
+</div>
+
+<!-- hero -->
+<div style="background:#10231F;color:#F3EFE3;border-radius:24px;padding:36px;display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D4BC84">Business Premier Current Account</span>
+<span style="font-size:14px;color:#C9D3CE;font-variant-numeric:tabular-nums">Sort code 40-22-18 · Account 7310 2294</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;color:#C9D3CE">Current balance</span>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:72px;line-height:1;font-variant-numeric:tabular-nums">{{balance}}</span>
+<button onClick="{{toggleHide}}" aria-label="{{hideLabel}}" style="min-height:44px;min-width:44px;border-radius:22px;border:1px solid #4A6058;background:transparent;color:#F3EFE3;font-size:13px;padding:0 16px;cursor:pointer">{{hideText}}</button>
+</div>
+<span style="font-size:14px;color:#C9D3CE;font-variant-numeric:tabular-nums">{{available}} available to spend, including your £50,000 arranged overdraft</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 40px;border-top:1px solid #2F443D;padding-top:20px">
+<sc-for list="{{heroStats}}" as="s" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:12px;color:#C9D3CE">{{s.label}}</span>
+<span style="font-size:20px;font-weight:500;font-variant-numeric:tabular-nums">{{s.value}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<!-- card graphic -->
+<div style="flex:0 1 340px;min-width:0;width:340px;max-width:100%;aspect-ratio:1.586;border-radius:18px;background:linear-gradient(135deg,#E4D3A0,#B39A58 55%,#8E7838);color:#10231F;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 48px rgba(0,0,0,.35)">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+<span style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600">Halden &amp; Rowe</span>
+<span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;text-align:right">Business Premier</span>
+</div>
+<div style="width:44px;height:34px;border-radius:7px;border:1.5px solid #10231F;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;overflow:hidden">
+<div style="border-right:1.5px solid #10231F;border-bottom:1.5px solid #10231F"></div><div style="border-bottom:1.5px solid #10231F"></div><div style="border-right:1.5px solid #10231F"></div><div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:19px;letter-spacing:.18em;font-variant-numeric:tabular-nums;font-weight:500">•••• •••• •••• 5527</span>
+<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.06em;font-weight:500">
+<span>CALLOWAY &amp; FINCH STUDIO</span><span style="white-space:nowrap">09/29</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- quick actions -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
+<button style="display:flex;align-items:center;gap:14px;min-height:64px;background:#fff;border:1px solid #D5DCD7;border-radius:16px;padding:12px 18px;cursor:pointer;color:#10231F;font-size:15px;font-weight:500;text-align:left">
+<span style="width:40px;height:40px;border-radius:12px;background:#F1ECDB;display:flex;align-items:center;justify-content:center;flex:none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5A2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg>
+</span>
+<span>{{a.label}}</span>
+</button>
+</sc-for>
+</div>
+
+<!-- main + side -->
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<!-- approvals -->
+<div style="background:#fff;border:1px solid #D5DCD7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Needs your approval</h2>
+<span style="font-size:13px;font-weight:500;padding:4px 12px;border-radius:14px;background:#F1ECDB;color:#5E4E1F">{{pendingLabel}}</span>
+</div>
+<span style="font-size:13px;color:#4F605A">Payments over £2,500 need a second approver. You can't approve a payment you raised.</span>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{approvals}}" as="p" hint-placeholder-count="3">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0;border-top:1px solid #E1E6E2">
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:15px;font-weight:500">{{p.payee}}</span>
+<span style="font-size:13px;color:#4F605A">{{p.detail}}</span>
+</div>
+<span style="flex:0 0 110px;text-align:right;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums">{{p.amount}}</span>
+<sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}"><button onClick="{{p.approve}}" aria-label="{{p.aria}}" style="flex:0 0 auto;min-height:44px;padding:0 22px;border-radius:22px;border:none;background:#10231F;color:#F3EFE3;font-size:14px;font-weight:500;cursor:pointer">Approve</button></sc-if>
+<sc-if value="{{p.done}}" hint-placeholder-val="{{ false }}"><span style="flex:0 0 auto;min-height:44px;box-sizing:border-box;padding:0 18px;border-radius:22px;background:#E3F0E9;color:#1E6B4B;font-size:14px;font-weight:500;display:flex;align-items:center">Approved</span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- pots -->
+<div style="background:#fff;border:1px solid #D5DCD7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Pots</h2>
+<span style="font-size:13px;color:#4F605A">Set money aside for tax, payroll and plans. It stays in your account but is kept out of your spending balance.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<span style="font-size:14px;font-weight:500;font-variant-numeric:tabular-nums">{{potsTotal}} in pots</span>
+<button onClick="{{openWiz}}" style="min-height:44px;padding:0 20px 0 16px;border-radius:22px;border:1px solid #B39A58;background:#F1ECDB;color:#10231F;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A2B" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+<span>Set up or review pots</span>
+</button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A2B" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+<span style="font-size:15px;font-weight:600">Things to look at</span>
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border-radius:10px;background:#F1ECDB;color:#5E4E1F">AI assistant</span>
+<span style="font-size:13px;color:#4F605A">Read-only. It looks at your account but never changes a pot.</span>
+</div>
+<sc-for list="{{insights}}" as="i" hint-placeholder-count="3">
+<div style="border:1px solid #DCE2DE;border-radius:16px;padding:16px 18px;background:#fff;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 12px">
+<span style="font-size:15px;font-weight:600">{{i.title}}</span>
+<span style="font-size:12px;font-weight:500;padding:3px 10px;border-radius:12px;background:{{i.bg}};color:{{i.fg}}">{{i.tone}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{i.lines}}" as="l" hint-placeholder-count="2"><span style="font-size:14px;color:#33443F;font-variant-numeric:tabular-nums">{{l.t}}</span></sc-for>
+</div>
+<span style="font-size:12px;color:#4F605A;line-height:1.45">Based on: {{i.basis}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-if value="{{i.hasAction}}" hint-placeholder-val="{{ false }}"><button onClick="{{i.go}}" style="min-height:44px;padding:0 18px;border-radius:22px;border:none;background:#10231F;color:#F3EFE3;font-size:14px;font-weight:500;cursor:pointer">{{i.action}}</button></sc-if>
+<button onClick="{{i.dismiss}}" aria-label="{{i.dismissAria}}" style="min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #10231F;background:#fff;color:#10231F;font-size:14px;font-weight:500;cursor:pointer">Dismiss</button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{noInsights}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#4F605A">Nothing needs your attention right now.</span></sc-if>
+<sc-if value="{{hasDismissed}}" hint-placeholder-val="{{ false }}"><button onClick="{{restoreInsights}}" style="align-self:flex-start;min-height:44px;padding:0 4px;background:none;border:none;color:#6B5A2B;font-size:14px;font-weight:500;text-decoration:underline;cursor:pointer">{{restoreLabel}}</button></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+<sc-for list="{{pots}}" as="p" hint-placeholder-count="4">
+<div style="border:1px solid #DCE2DE;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;background:#F7F8F5">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:600">{{p.name}}</span><span style="font-size:13px;color:#4F605A">{{p.note}}</span></div>
+<sc-if value="{{p.full}}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:12px;padding:3px 10px;border-radius:12px;background:#E3F0E9;color:#1E6B4B">Goal reached</span></sc-if>
+</div>
+<span style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums">{{p.balance}}</span>
+<sc-if value="{{p.hasRule}}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:12px;padding:3px 10px;border-radius:12px;background:#E9EDE9;color:#33443F">{{p.rule}}</span></sc-if>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="height:8px;border-radius:4px;background:#E1E6E2"><div style="height:8px;border-radius:4px;background:#B39A58;width:{{p.pct}}%"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#4F605A;font-variant-numeric:tabular-nums"><span>{{p.pct}}% of goal</span><span>{{p.goal}}</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button onClick="{{p.add}}" aria-label="{{p.addAria}}" style="flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:22px;border:none;background:#10231F;color:#F3EFE3;font-size:14px;font-weight:500;cursor:pointer">Add £1,000</button>
+<button onClick="{{p.take}}" disabled="{{p.noTake}}" aria-label="{{p.takeAria}}" style="flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #10231F;background:#fff;color:#10231F;font-size:14px;font-weight:500;cursor:pointer;opacity:{{p.takeOpacity}}">Take out £1,000</button>
+</div>
+<button onClick="{{p.toggleExplain}}" aria-expanded="{{p.explainOpen}}" style="align-self:flex-start;min-height:44px;padding:0 4px;background:none;border:none;color:#6B5A2B;font-size:14px;font-weight:500;text-decoration:underline;cursor:pointer">{{p.explainLabel}}</button>
+<sc-if value="{{p.explainOpen}}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px solid #DCE2DE;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A2B">AI explanation</span>
+<span style="font-size:13px;line-height:1.55;color:#33443F">{{p.explainText}}</span>
+</div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- money in / out + categories -->
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 360px;min-width:0;background:#fff;border:1px solid #D5DCD7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Cash flow</h2>
+<div style="display:flex;gap:16px;font-size:12px;color:#4F605A">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#10231F"></span>In</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#C2A961"></span>Out</span>
+<span>£ thousands</span>
+</div>
+</div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:210px;border-bottom:1px solid #D5DCD7">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="display:flex;align-items:flex-end;gap:4px;width:100%;justify-content:center">
+<div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 1 26px;min-width:0"><span style="font-size:11px;color:#4F605A;font-variant-numeric:tabular-nums">{{m.inLabel}}</span><div style="width:100%;height:{{m.inH}}px;background:#10231F;border-radius:4px 4px 0 0"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 1 26px;min-width:0"><span style="font-size:11px;color:#4F605A;font-variant-numeric:tabular-nums">{{m.outLabel}}</span><div style="width:100%;height:{{m.outH}}px;background:#C2A961;border-radius:4px 4px 0 0"></div></div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;gap:8px;margin-top:-12px">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+<span style="flex:1 1 0;text-align:center;font-size:12px;color:#4F605A">{{m.name}}</span>
+</sc-for>
+</div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #D5DCD7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Where it went</h2>
+<span style="font-size:13px;color:#4F605A">Last 30 days · £63,500.00 paid out</span>
+</div>
+<sc-for list="{{categories}}" as="c" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>{{c.name}}</span><span style="font-variant-numeric:tabular-nums;font-weight:500">{{c.amount}}</span></div>
+<div style="height:8px;border-radius:4px;background:#E6EAE6"><div style="height:8px;border-radius:4px;background:#10231F;width:{{c.pct}}%"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- transactions -->
+<div style="background:#fff;border:1px solid #D5DCD7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Recent activity</h2>
+<div style="display:flex;gap:8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #10231F;font-size:14px;cursor:pointer;background:{{f.bg}};color:{{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{txns}}" as="t" hint-placeholder-count="7">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:14px 0;border-top:1px solid #E1E6E2">
+<span style="flex:0 0 56px;font-size:13px;color:#4F605A">{{t.date}}</span>
+<div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:15px;font-weight:500">{{t.name}}</span>
+<span style="font-size:13px;color:#4F605A">{{t.cat}}</span>
+</div>
+<sc-if value="{{t.pending}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;padding:3px 10px;border-radius:12px;background:#F1ECDB;color:#5E4E1F">Pending</span></sc-if>
+<span style="flex:0 0 120px;text-align:right;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:{{t.color}}">{{t.amount}}</span>
+</div>
+</sc-for>
+</div>
+<a href="#overview" style="font-size:14px;font-weight:500">View all transactions, statements and VAT reports</a>
+</div>
+</div>
+
+<!-- side column -->
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<div style="background:#fff;border:1px solid #D5DCD7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Business accounts</h2>
+<sc-for list="{{linked}}" as="l" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #E1E6E2">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:500">{{l.name}}</span><span style="font-size:13px;color:#4F605A">{{l.note}}</span></div>
+<span style="font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap">{{l.amount}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="background:#fff;border:1px solid #D5DCD7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Coming up</h2>
+<sc-for list="{{upcoming}}" as="u" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid #E1E6E2">
+<div style="flex:none;width:48px;text-align:center;display:flex;flex-direction:column"><span style="font-size:20px;font-weight:600;font-family:'Cormorant Garamond',serif;line-height:1">{{u.day}}</span><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4F605A">Dec</span></div>
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">{{u.name}}</span><span style="font-size:13px;color:#4F605A">{{u.kind}}</span></div>
+<span style="font-size:15px;font-variant-numeric:tabular-nums">{{u.amount}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="background:#10231F;color:#F3EFE3;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#E4D3A0">Your Business Premier benefits</h2>
+<sc-for list="{{benefits}}" as="b" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:1px solid #2F443D"><span style="font-size:15px;font-weight:500">{{b.title}}</span><span style="font-size:13px;color:#C9D3CE;line-height:1.45">{{b.text}}</span></div>
+</sc-for>
+<div style="background:#1B342E;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#D4BC84">Your relationship director</span>
+<span style="font-size:16px;font-weight:500">Imogen Fairweather</span>
+<span style="font-size:13px;color:#C9D3CE">Business Banking · Monday to Friday, 08:00 to 18:00</span>
+</div>
+</div>
+</div>
+</div>
+
+<p style="margin:0;font-size:12px;color:#4F605A;line-height:1.5;max-width:720px">Halden &amp; Rowe is a fictional bank and Calloway &amp; Finch Studio Ltd is a fictional company. Every name, balance and transaction on this page is sample data for a design example.</p>
+</div>
+
+<!-- pots wizard -->
+<sc-if value="{{wOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:60;background:rgba(16,35,31,.6);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;box-sizing:border-box;overflow-y:auto">
+<div role="dialog" aria-modal="true" aria-labelledby="wiz-title" style="width:720px;max-width:100%;background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden">
+<div style="background:#10231F;color:#F3EFE3;padding:22px 16px 20px 28px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D4BC84">Pots</span>
+<h2 id="wiz-title" style="margin:0;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500;line-height:1.1">{{wTitle}}</h2>
+</div>
+<button onClick="{{closeWiz}}" aria-label="Close pots" style="width:44px;height:44px;flex:none;border-radius:50%;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F3EFE3" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<sc-if value="{{showProg}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:6px;padding-right:12px">
+<div style="display:flex;gap:6px">
+<sc-for list="{{prog}}" as="g" hint-placeholder-count="5"><div style="flex:1 1 0;height:4px;border-radius:2px;background:{{g.bg}}"></div></sc-for>
+</div>
+<span style="font-size:12px;color:#C9D3CE">{{progLabel}}</span>
+</div>
+</sc-if>
+</div>
+<div style="padding:24px 28px 28px;display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{isChoose}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<button onClick="{{startReview}}" style="text-align:left;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;border:1px solid #B39A58;background:#F1ECDB;cursor:pointer;color:#10231F;min-height:44px">
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span style="font-size:18px;font-weight:600">Review my business and show how pots can help</span><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border-radius:10px;background:#10231F;color:#F3EFE3">AI assistant</span></span>
+<span style="font-size:14px;line-height:1.5;color:#33443F">Tell me your goals. I'll read your last six months of money in and out, payroll, rent and tax payments, then suggest pots and rules with the evidence behind each one. I only read your account. Nothing changes until you approve it.</span>
+</button>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<button onClick="{{startNew}}" style="text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;border:1px solid #CBD3CE;background:#F7F8F5;cursor:pointer;color:#10231F;min-height:44px">
+<span style="font-size:17px;font-weight:600">Set up a pot myself</span>
+<span style="font-size:14px;line-height:1.5;color:#4F605A">Choose a name, a goal and how much to put in, then confirm.</span>
+</button>
+<button onClick="{{startManage}}" style="text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;border:1px solid #CBD3CE;background:#F7F8F5;cursor:pointer;color:#10231F;min-height:44px">
+<span style="font-size:17px;font-weight:600">Manage my pots</span>
+<span style="font-size:14px;line-height:1.5;color:#4F605A">Change the goal or the auto-save rule on pots you already have.</span>
+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGoals}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:600">What do you want your pots to help with? Choose any that apply.</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px">
+<sc-for list="{{goalList}}" as="g" hint-placeholder-count="6">
+<button onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="text-align:left;display:flex;flex-direction:column;gap:2px;min-height:64px;padding:12px 16px;border-radius:14px;border:2px solid {{g.border}};background:{{g.bg}};color:#10231F;cursor:pointer">
+<span style="font-size:15px;font-weight:600">{{g.label}}</span>
+<span style="font-size:13px;color:#4F605A;line-height:1.4">{{g.desc}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span id="wiz-q-pay" style="font-size:15px;font-weight:600">When do your clients usually pay?</span>
+<div role="group" aria-labelledby="wiz-q-pay" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{payOpts}}" as="o" hint-placeholder-count="3">
+<button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #10231F;font-size:14px;cursor:pointer;background:{{o.bg}};color:{{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span id="wiz-q-inc" style="font-size:15px;font-weight:600">How does your income look from month to month?</span>
+<div role="group" aria-labelledby="wiz-q-inc" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{incOpts}}" as="o" hint-placeholder-count="3">
+<button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #10231F;font-size:14px;cursor:pointer;background:{{o.bg}};color:{{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="background:#EDF0EC;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.55;color:#33443F">
+<strong style="font-weight:600">What I'll look at:</strong> money in and out for July to November, payroll, rent, VAT payments, your Coming up list, your current pots and your balance. I only read this information.
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<button onClick="{{goChoose}}" style="min-height:48px;padding:0 24px;border-radius:24px;border:1px solid #10231F;background:#fff;color:#10231F;font-size:15px;font-weight:500;cursor:pointer">Back</button>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<span style="font-size:13px;color:#4F605A">{{goalsHint}}</span>
+<button onClick="{{goFindings}}" disabled="{{noGoals}}" style="min-height:48px;padding:0 28px;border-radius:24px;border:none;background:#10231F;color:#F3EFE3;font-size:15px;font-weight:500;cursor:pointer;opacity:{{goalsOpacity}}">Start review</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAnalysing}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display:flex;flex-direction:column;gap:14px;padding:12px 0 8px">
+<sc-for list="{{loadSteps}}" as="l" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:10px;height:10px;border-radius:50%;background:#B39A58;flex:none"></span><span>{{l.t}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isFindings}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<span style="font-size:14px;color:#4F605A;line-height:1.5">This is what I found in how your business handles money. Each point shows the numbers it comes from.</span>
+<sc-for list="{{findings}}" as="f" hint-placeholder-count="5">
+<div style="border:1px solid #CBD3CE;border-radius:16px;padding:16px 18px;background:#F7F8F5;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:15px;font-weight:600">{{f.title}}</span>
+<sc-for list="{{f.lines}}" as="l" hint-placeholder-count="2"><span style="font-size:14px;color:#33443F;line-height:1.5;font-variant-numeric:tabular-nums">{{l.t}}</span></sc-for>
+</div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+<button onClick="{{goGoals}}" style="min-height:48px;padding:0 24px;border-radius:24px;border:1px solid #10231F;background:#fff;color:#10231F;font-size:15px;font-weight:500;cursor:pointer">Change my answers</button>
+<button onClick="{{goPlan}}" style="min-height:48px;padding:0 28px;border-radius:24px;border:none;background:#10231F;color:#F3EFE3;font-size:15px;font-weight:500;cursor:pointer">See how pots can help</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{hasRecs}}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#4F605A;line-height:1.5">These are suggestions, not advice. Switch any off, change the amounts, and nothing happens until you confirm on the next screen.</span></sc-if>
+<sc-for list="{{recs}}" as="r" hint-placeholder-count="3">
+<div style="border:1px solid #CBD3CE;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;background:#F7F8F5">
+<div style="display:flex;align-items:flex-start;gap:12px">
+<input type="checkbox" id="{{r.cid}}" checked="{{r.enabled}}" onChange="{{r.toggle}}" style="width:22px;height:22px;margin:2px 0 0;accent-color:#10231F;flex:none">
+<label for="{{r.cid}}" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;cursor:pointer"><span style="font-size:16px;font-weight:600">{{r.name}}</span><span style="font-size:12px;padding:3px 10px;border-radius:12px;background:{{r.tagBg}};color:{{r.tagFg}}">{{r.tag}}</span></label>
+</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6B5A2B">Why I'm suggesting this</span>
+<sc-for list="{{r.why}}" as="w" hint-placeholder-count="3"><span style="font-size:13px;line-height:1.5;color:#33443F">{{w.t}}</span></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px 28px;opacity:{{r.dim}}">
+<sc-for list="{{r.fields}}" as="f" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;color:#4F605A">{{f.label}}</span>
+<div style="display:flex;align-items:center;gap:8px">
+<button onClick="{{f.down}}" aria-label="{{f.downAria}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #10231F;background:#fff;color:#10231F;font-size:20px;cursor:pointer">−</button>
+<span style="min-width:84px;text-align:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums">{{f.value}}</span>
+<button onClick="{{f.up}}" aria-label="{{f.upAria}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #10231F;background:#fff;color:#10231F;font-size:20px;cursor:pointer">+</button>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="background:#fff;border:1px solid #DCE2DE;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.55;color:#10231F;font-variant-numeric:tabular-nums"><strong style="font-weight:600">What it would do:</strong> {{r.effect}}</div>
+</div>
+</sc-for>
+<sc-if value="{{noRecs}}" hint-placeholder-val="{{ false }}"><div style="background:#E3F0E9;color:#1E5A40;border-radius:14px;padding:16px;font-size:14px;line-height:1.5">Your pots already match what you told me. I don't have any changes to suggest.</div></sc-if>
+<sc-if value="{{hasOk}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:#EDF0EC">
+<span style="font-size:13px;font-weight:600">Already working</span>
+<sc-for list="{{okList}}" as="o" hint-placeholder-count="2"><span style="font-size:13px;line-height:1.5;color:#33443F">{{o.t}}</span></sc-for>
+</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+<button onClick="{{goFindings}}" style="min-height:48px;padding:0 24px;border-radius:24px;border:1px solid #10231F;background:#fff;color:#10231F;font-size:15px;font-weight:500;cursor:pointer">Back</button>
+<sc-if value="{{hasRecs}}" hint-placeholder-val="{{ true }}"><button onClick="{{goConfirm}}" disabled="{{noPick}}" style="min-height:48px;padding:0 28px;border-radius:24px;border:none;background:#10231F;color:#F3EFE3;font-size:15px;font-weight:500;cursor:pointer;opacity:{{pickOpacity}}">Review my choices</button></sc-if>
+<sc-if value="{{noRecs}}" hint-placeholder-val="{{ false }}"><button onClick="{{closeWiz}}" style="min-height:48px;padding:0 28px;border-radius:24px;border:none;background:#10231F;color:#F3EFE3;font-size:15px;font-weight:500;cursor:pointer">Done</button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDetails}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:14px;font-weight:600">Start from an idea, or write your own below</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{chipList}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #10231F;font-size:14px;cursor:pointer;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="wiz-name" style="font-size:14px;font-weight:600">Pot name</label>
+<input id="wiz-name" type="text" value="{{wName}}" onInput="{{onName}}" placeholder="For example, Rainy day reserve" autocomplete="off" style="box-sizing:border-box;width:100%;min-height:48px;border:1px solid #B8C2BC;border-radius:14px;padding:0 14px;font-size:15px;font-family:inherit;color:#10231F;background:#fff">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="wiz-note" style="font-size:14px;font-weight:600">What is it for? (optional)</label>
+<input id="wiz-note" type="text" value="{{wNote}}" onInput="{{onNote}}" placeholder="A short reminder" autocomplete="off" style="box-sizing:border-box;width:100%;min-height:48px;border:1px solid #B8C2BC;border-radius:14px;padding:0 14px;font-size:15px;font-family:inherit;color:#10231F;background:#fff">
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:600">{{f.label}}</span>
+<div style="display:flex;align-items:center;gap:8px">
+<button onClick="{{f.down}}" aria-label="{{f.downAria}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #10231F;background:#fff;color:#10231F;font-size:20px;cursor:pointer;flex:none">−</button>
+<span style="flex:1 1 0;min-width:0;text-align:center;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">{{f.value}}</span>
+<button onClick="{{f.up}}" aria-label="{{f.upAria}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #10231F;background:#fff;color:#10231F;font-size:20px;cursor:pointer;flex:none">+</button>
+</div>
+<span style="font-size:12px;color:#4F605A;line-height:1.4">{{f.help}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+<button onClick="{{goChoose}}" style="min-height:48px;padding:0 24px;border-radius:24px;border:1px solid #10231F;background:#fff;color:#10231F;font-size:15px;font-weight:500;cursor:pointer">Back</button>
+<button onClick="{{goConfirm}}" disabled="{{noContinue}}" style="min-height:48px;padding:0 28px;border-radius:24px;border:none;background:#10231F;color:#F3EFE3;font-size:15px;font-weight:500;cursor:pointer;opacity:{{continueOpacity}}">Continue</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isManage}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<span style="font-size:14px;color:#4F605A;line-height:1.5">Changes apply straight away, and you can change them back here at any time. Setting auto-save to 0% turns it off.</span>
+<sc-for list="{{manageRows}}" as="m" hint-placeholder-count="4">
+<div style="border:1px solid #CBD3CE;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;background:#F7F8F5">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px">
+<span style="font-size:16px;font-weight:600">{{m.name}}</span>
+<span style="font-size:14px;color:#4F605A;font-variant-numeric:tabular-nums">{{m.balance}} saved</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px 32px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;color:#4F605A">Goal</span>
+<div style="display:flex;align-items:center;gap:8px">
+<button onClick="{{m.goalDown}}" aria-label="{{m.goalDownAria}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #10231F;background:#fff;color:#10231F;font-size:20px;cursor:pointer">−</button>
+<span style="min-width:96px;text-align:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums">{{m.goal}}</span>
+<button onClick="{{m.goalUp}}" aria-label="{{m.goalUpAria}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #10231F;background:#fff;color:#10231F;font-size:20px;cursor:pointer">+</button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;color:#4F605A">Auto-save from each invoice paid</span>
+<div style="display:flex;align-items:center;gap:8px">
+<button onClick="{{m.ruleDown}}" aria-label="{{m.ruleDownAria}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #10231F;background:#fff;color:#10231F;font-size:20px;cursor:pointer">−</button>
+<span style="min-width:56px;text-align:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums">{{m.rule}}</span>
+<button onClick="{{m.ruleUp}}" aria-label="{{m.ruleUpAria}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #10231F;background:#fff;color:#10231F;font-size:20px;cursor:pointer">+</button>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+<button onClick="{{goChoose}}" style="min-height:48px;padding:0 24px;border-radius:24px;border:1px solid #10231F;background:#fff;color:#10231F;font-size:15px;font-weight:500;cursor:pointer">Back</button>
+<button onClick="{{closeWiz}}" style="min-height:48px;padding:0 28px;border-radius:24px;border:none;background:#10231F;color:#F3EFE3;font-size:15px;font-weight:500;cursor:pointer">Done</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isConfirm}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{confirmRows}}" as="r" hint-placeholder-count="5">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 0;border-top:1px solid #E1E6E2;font-size:15px"><span style="color:#4F605A">{{r.label}}</span><span style="font-weight:500;font-variant-numeric:tabular-nums">{{r.value}}</span></div>
+</sc-for>
+</div>
+<div style="background:#EDF0EC;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-variant-numeric:tabular-nums">
+<div style="display:flex;justify-content:space-between;gap:12px"><span>Moves from your account today</span><span style="font-weight:600">{{totalNow}}</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;color:#4F605A"><span>Balance after</span><span>{{balAfter}}</span></div>
+</div>
+<ul style="margin:0;padding-left:20px;font-size:13px;line-height:1.6;color:#33443F">
+<li>No money moves until you confirm.</li>
+<li>Auto-save applies to future invoices paid into this account.</li>
+<li>You can change any goal or rule, add or take out money, at any time.</li>
+</ul>
+<div style="display:flex;align-items:flex-start;gap:12px">
+<input type="checkbox" id="wiz-confirm" checked="{{wConfirm}}" onChange="{{toggleConfirm}}" style="width:22px;height:22px;margin:1px 0 0;accent-color:#10231F;flex:none">
+<label for="wiz-confirm" style="font-size:14px;line-height:1.5;cursor:pointer">I've checked these details and want to go ahead.</label>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+<button onClick="{{confirmBack}}" style="min-height:48px;padding:0 24px;border-radius:24px;border:1px solid #10231F;background:#fff;color:#10231F;font-size:15px;font-weight:500;cursor:pointer">Back</button>
+<button onClick="{{confirmGo}}" disabled="{{noCreate}}" style="min-height:48px;padding:0 28px;border-radius:24px;border:none;background:#10231F;color:#F3EFE3;font-size:15px;font-weight:500;cursor:pointer;opacity:{{createOpacity}}">{{confirmGoLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="width:48px;height:48px;border-radius:50%;background:#E3F0E9;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E6B4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size:16px;line-height:1.5">{{doneLine}}</span>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{doneRows}}" as="d" hint-placeholder-count="2"><span style="padding:12px 0;border-top:1px solid #E1E6E2;font-size:14px;line-height:1.5">{{d.t}}</span></sc-for>
+</div>
+<div style="display:flex;justify-content:flex-end"><button onClick="{{closeWiz}}" style="min-height:48px;padding:0 28px;border-radius:24px;border:none;background:#10231F;color:#F3EFE3;font-size:15px;font-weight:500;cursor:pointer">Done</button></div>
+</div>
+</sc-if>
+
+<!-- AI support: questions only -->
+<div style="border-top:1px solid #E1E6E2;padding-top:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A2B" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+<span style="font-size:15px;font-weight:600">Have a question?</span>
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border-radius:10px;background:#F1ECDB;color:#5E4E1F">AI assistant</span>
+</div>
+<span style="font-size:13px;color:#4F605A;line-height:1.5">The assistant answers general questions about how pots work. It doesn't set up or change anything, and it can't advise on tax or how much to save.</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{askChips}}" as="q" hint-placeholder-count="4">
+<button onClick="{{q.pick}}" style="min-height:36px;padding:0 14px;border-radius:18px;border:1px solid #B39A58;background:#fff;color:#10231F;font-size:13px;cursor:pointer">{{q.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{hasAsk}}" hint-placeholder-val="{{ false }}">
+<div role="log" aria-live="polite" aria-label="Questions and answers" style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto">
+<sc-for list="{{askMsgs}}" as="m" hint-placeholder-count="2">
+<div style="max-width:88%;align-self:{{m.align}};background:{{m.bg}};color:{{m.fg}};border-radius:14px;padding:9px 13px;font-size:14px;line-height:1.5">{{m.text}}</div>
+</sc-for>
+</div>
+</sc-if>
+<div style="display:flex;gap:8px">
+<label for="wiz-ask" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask a question about pots</label>
+<input id="wiz-ask" type="text" value="{{askDraft}}" onInput="{{onAskDraft}}" onKeyDown="{{onAskKey}}" placeholder="Ask about how pots work" autocomplete="off" style="flex:1 1 0;min-width:0;min-height:44px;box-sizing:border-box;border:1px solid #B8C2BC;border-radius:22px;padding:0 16px;font-size:14px;font-family:inherit;color:#10231F;background:#fff">
+<button onClick="{{askSend}}" aria-label="Send question" style="flex:none;width:44px;height:44px;border-radius:50%;border:none;background:#10231F;cursor:pointer;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3EFE3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":3500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      hidden: false, filter: 'all', approved: {}, potMoves: {}, wOpen: false, wStep: 1, wPath: 'new', wName: '', wNote: '', wTemplate: '', wGoal: 10000, wFund: 0, wPct: 0, wConfirm: false, wGoalSel: {}, wPay: '', wIncome: '', wAnalysing: false, wFindings: [], wRecs: [], wOk: [], wDone: [], wRules: {}, wGoals: {}, newPots: [], potExplain: {}, insightDismissed: {}, ask: [], askDraft: '', askTyping: false
+    };
+  }
+  pendingApprovals() {
+    return [
+      { id: 'a1', payee: 'Northgate Logistics', detail: 'Invoice NL-8841 · Raised by Priya Nair', amt: 12750.00 },
+      { id: 'a2', payee: 'Brightwell Print Ltd', detail: 'Invoice 5581 · Raised by Dan Whitcombe', amt: 4860.00 },
+      { id: 'a3', payee: 'Staff expenses, 14 payees', detail: 'Bulk payment file · Raised by Dan Whitcombe', amt: 3926.40 }
+    ];
+  }
+  basePots() {
+    return [
+      { id: 'tax', name: 'Tax pot', note: 'VAT and corporation tax', bal: 22640.18, goal: 36000, rule: 15 },
+      { id: 'payroll', name: 'Payroll buffer', note: 'One month of payroll', bal: 28400, goal: 28400, rule: 5 },
+      { id: 'equip', name: 'Equipment and upgrades', note: 'Studio refit, spring 2027', bal: 6150, goal: 15000, rule: 0 },
+      { id: 'bonus', name: 'Year-end bonuses', note: 'Paid with the January payroll', bal: 4200, goal: 14000, rule: 0 }
+    ].concat(this.state.newPots.map((n) => ({ id: n.id, name: n.name, note: n.note, bal: n.bal, goal: n.goal, rule: n.rule })));
+  }
+  allPots() {
+    const st = this.state;
+    return this.basePots().map((p) => ({
+      id: p.id, name: p.name, note: p.note,
+      bal: p.bal + (st.potMoves[p.id] || 0),
+      goal: st.wGoals[p.id] !== undefined ? st.wGoals[p.id] : p.goal,
+      rule: st.wRules[p.id] !== undefined ? st.wRules[p.id] : p.rule
+    }));
+  }
+  movedTotal() {
+    const st = this.state;
+    return Object.values(st.potMoves).reduce((a, v) => a + v, 0) + st.newPots.reduce((a, n) => a + n.bal, 0);
+  }
+  goalDefs() {
+    return [
+      { id: 'cushion', label: 'Build a cash cushion', desc: 'Cover late payments and quiet months' },
+      { id: 'tax', label: 'Be ready for tax bills', desc: 'VAT and corporation tax without a scramble' },
+      { id: 'payroll', label: 'Keep payroll safe', desc: 'Wages that never depend on one invoice' },
+      { id: 'equip', label: 'Save for equipment or a refit', desc: 'Pay for big purchases without borrowing' },
+      { id: 'renew', label: 'Spread annual costs', desc: 'Subscriptions, insurance and licences' },
+      { id: 'hire', label: 'Hire or grow the team', desc: 'Fund a new role from day one' }
+    ];
+  }
+  payLabels() { return { ontime: 'Mostly on time', sometimes: 'Sometimes late', often: 'Often late' }; }
+  incLabels() { return { steady: 'Steady', varies: 'Varies a lot', seasonal: 'Seasonal' }; }
+  analyse() {
+    const st = this.state, hidden = st.hidden;
+    const m = (n) => (hidden ? '£•,•••' : '£' + Math.round(n).toLocaleString('en-GB'));
+    const m2 = (n) => (hidden ? '£•,•••.••' : '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    const names = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+    const inn = [64200, 71800, 58400, 82600, 69300], out = [52100, 60400, 55900, 63700, 58200];
+    const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+    const inAvg = avg(inn), outAvg = avg(out);
+    const iMin = inn.indexOf(Math.min(...inn)), iMax = inn.indexOf(Math.max(...inn));
+    const pots = this.allPots();
+    const pot = (id) => pots.find((p) => p.id === id);
+    const sel = st.wGoalSel;
+    const pay = st.wPay, inc = st.wIncome;
+    const balNow = 214860.42 - this.movedTotal();
+    const fixed = 28400 + 7800;
+    const tax = pot('tax');
+    const findings = [
+      { title: 'Your income swings more than your costs', lines: [
+        'Money in ranged from ' + m(Math.min(...inn)) + ' (' + names[iMin] + ') to ' + m(Math.max(...inn)) + ' (' + names[iMax] + '), a gap of ' + m(Math.max(...inn) - Math.min(...inn)),
+        'Money out stayed between ' + m(Math.min(...out)) + ' and ' + m(Math.max(...out))] },
+      { title: 'Most of your outgoings are fixed and dated', lines: [
+        'Payroll ' + m(28400) + ' and rent ' + m(7800) + ' come to ' + m(fixed) + ' a month, ' + Math.round(fixed / outAvg * 100) + '% of average outgoings',
+        'Both leave on set dates, whatever you have been paid by then'] }
+    ];
+    if (tax) findings.push({ title: 'Tax bills arrive as lump sums', lines: [
+      'VAT of ' + m2(9284.12) + ' left your account on 9 Dec',
+      'Your Tax pot holds ' + m2(tax.bal) + ', about ' + (tax.bal / 9284.12).toFixed(1) + ' times that bill'] });
+    findings.push({ title: 'You have room to set money aside', lines: [
+      'Your balance covers about ' + (balNow / outAvg).toFixed(1) + ' months of average outgoings (' + m(outAvg) + ' a month)',
+      'Money in has averaged ' + m(inAvg - outAvg) + ' a month more than money out'] });
+    const payTxt = { ontime: 'Clients mostly pay on time', sometimes: 'Clients sometimes pay late', often: 'Clients often pay late' }[pay];
+    const incTxt = { steady: 'Income is steady month to month', varies: 'Income varies a lot', seasonal: 'Income is seasonal' }[inc];
+    findings.push({ title: 'What you told me', lines: [payTxt, incTxt, 'Goals: ' + this.goalDefs().filter((g) => sel[g.id]).map((g) => g.label.toLowerCase()).join(', ')] });
+    const recs = [], ok = [];
+    const mk = (r) => ({ enabled: true, showGoal: false, showStart: false, showPct: false, showAdd: false, start: 0, add: 0, pct: 0, pctOld: 0, bal: 0, ...r });
+    if (sel.cushion) {
+      const risky = pay !== 'ontime' || inc !== 'steady';
+      const months = risky ? 2 : 1;
+      const goal = Math.round(outAvg * months / 1000) * 1000;
+      recs.push(mk({ id: 'rainy', kind: 'new', name: 'Rainy day reserve', note: 'A cushion for late payments', tag: 'New pot', goal, start: 5000, pct: 5, showGoal: true, showStart: true, showPct: true,
+        why: ['Your goal: build a cash cushion', 'Outgoings averaged ' + m(outAvg) + ' a month, so ' + (months === 1 ? 'one month' : 'two months') + ' is ' + m(goal),
+          risky ? 'Two months because your clients pay late or your income varies' : 'One month because your clients pay on time and your income is steady'] }));
+    }
+    if (sel.tax && tax) {
+      const monthly = Math.round(inAvg * tax.rule / 100);
+      const months = monthly > 0 ? Math.ceil(Math.max(0, tax.goal - tax.bal) / monthly) : Infinity;
+      if (months > 4) {
+        recs.push(mk({ id: 'tax', kind: 'change', potId: 'tax', name: tax.name, note: tax.note, tag: 'Existing pot', goal: tax.goal, bal: tax.bal, pct: Math.min(20, tax.rule + 5), pctOld: tax.rule, showPct: true,
+          why: ['Your goal: be ready for tax bills', 'The pot holds ' + m2(tax.bal) + ' of its ' + m2(tax.goal) + ' goal', 'At ' + tax.rule + '% it would take ' + (isFinite(months) ? 'about ' + months + ' months' : 'a long time') + ' to get there'] }));
+      } else {
+        ok.push('Tax pot: reaches its ' + m(tax.goal) + ' goal in about ' + months + (months === 1 ? ' month' : ' months') + ' at ' + tax.rule + '%');
+      }
+    }
+    const pr = pot('payroll');
+    if (pr && pr.bal >= pr.goal && pr.rule > 0) {
+      recs.push(mk({ id: 'payroll', kind: 'change', potId: 'payroll', name: pr.name, note: pr.note, tag: 'Existing pot', goal: pr.goal, bal: pr.bal, pct: 0, pctOld: pr.rule, showPct: true,
+        why: ['From your account activity, not a goal you chose', 'The pot holds ' + m2(pr.bal) + ', a full month of payroll', 'Auto-save of ' + pr.rule + '% still moves about ' + m(inAvg * pr.rule / 100) + ' a month into it'] }));
+    } else if (sel.payroll && pr) {
+      ok.push('Payroll buffer: holds ' + m2(pr.bal) + ' of its ' + m2(pr.goal) + ' goal');
+    }
+    const bo = pot('bonus');
+    if (bo && bo.bal < bo.goal) {
+      const gap = bo.goal - bo.bal;
+      recs.push(mk({ id: 'bonus', kind: 'change', potId: 'bonus', name: bo.name, note: bo.note, tag: 'Existing pot', goal: bo.goal, bal: bo.bal, add: Math.round(gap / 2 / 500) * 500, showAdd: true,
+        why: ['From your account activity, not a goal you chose', bo.note + ' (the date on the pot)', 'The pot holds ' + m2(bo.bal) + ' of its ' + m2(bo.goal) + ' goal, ' + m2(gap) + ' short'] }));
+    }
+    const eq = pot('equip');
+    if (sel.equip && eq && eq.bal < eq.goal && eq.rule === 0) {
+      recs.push(mk({ id: 'equip', kind: 'change', potId: 'equip', name: eq.name, note: eq.note, tag: 'Existing pot', goal: eq.goal, bal: eq.bal, pct: 3, pctOld: 0, showPct: true,
+        why: ['Your goal: save for equipment or a refit', 'The pot holds ' + m2(eq.bal) + ' of its ' + m2(eq.goal) + ' goal and has no auto-save', 'The pot is for: ' + eq.note.toLowerCase()] }));
+    }
+    if (sel.renew) {
+      recs.push(mk({ id: 'renew', kind: 'new', name: 'Annual renewals', note: 'Software, insurance and licences', tag: 'New pot', goal: 15000, start: 2000, pct: 2, showGoal: true, showStart: true, showPct: true,
+        why: ['Your goal: spread annual costs', 'Software and subscriptions cost ' + m(1240) + ' a month, ' + m(14880) + ' a year', 'Insurance and licence renewals usually fall due once a year']  }));
+    }
+    if (sel.hire) {
+      const per = 28400 / 14;
+      recs.push(mk({ id: 'hire', kind: 'new', name: 'New hire fund', note: 'Salary and costs for a new role', tag: 'New pot', goal: Math.round(4 * per / 1000) * 1000, start: 2000, pct: 2, showGoal: true, showStart: true, showPct: true,
+        why: ['Your goal: hire or grow the team', 'Payroll averages ' + m(per) + ' per person a month across 14 people', 'Four months of that is ' + m(4 * per)] }));
+    }
+    return { findings, recs, ok };
+  }
+  patchRec(i, patch) {
+    this.setState({ wRecs: this.state.wRecs.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
+  }
+  wizTemplates() {
+    return {
+      rainy: { name: 'Rainy day reserve', note: 'A cushion for late payments', goal: 20000 },
+      renewals: { name: 'Annual renewals', note: 'Software, insurance and licences', goal: 10000 },
+      training: { name: 'Staff training', note: 'Courses and events', goal: 5000 },
+      hire: { name: 'New hire fund', note: 'Salary and costs for a new role', goal: 20000 }
+    };
+  }
+  askReply(text) {
+    const t = text.toLowerCase();
+    if (/my pots|my rules|each pot|all my pots|summar/.test(t)) {
+      if (this.state.hidden) return 'Your balances are hidden on screen. Choose Show in the balance panel, then ask me again.';
+      const fm = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return this.allPots().map((p) => p.name + ': ' + fm(p.bal) + ' of ' + fm(p.goal) + (p.rule > 0 ? ', saving ' + p.rule + '% of each invoice paid' : ', no auto-save') + '.').join(' ');
+    }
+    if (/tax|vat|hmrc/.test(t)) return "I can't say how much to set aside for tax, because it depends on your own tax position. Your accountant or HMRC can tell you. A pot only helps you keep the money apart once you've decided.";
+    if (/person|adviser|human|manager|director|agent/.test(t)) return "I'll connect you with the Business Premier team. They can talk through your options, and they'll see this conversation so you won't need to repeat yourself.";
+    if (/auto|rule|percent|%/.test(t)) return 'Auto-save moves a percentage of each invoice into the pot as soon as it is paid. You choose the percentage, and you can change it or turn it off at any time.';
+    if (/take|withdraw|access|lock|get .*back/.test(t)) return "Yes. Use Take out £1,000 on the pot, or lower the goal and auto-save in Manage my pots. Money in a pot is still yours and isn't locked.";
+    if (/how much|should|recommend|best|advice|size/.test(t)) return "I can't recommend an amount, because that depends on your business. Your relationship director or accountant can help you decide. You can change a pot's goal at any time.";
+    if (/what|pot/.test(t)) return "A pot is a named part of your account balance that you set aside for a purpose. The money stays in your account, but it's kept out of your spending balance so you don't spend it by accident.";
+    return "I can answer general questions about how pots work. For advice on amounts or tax, please speak to your accountant or your relationship director.";
+  }
+  ask(text) {
+    const clean = (text || '').trim();
+    if (!clean || this.state.askTyping) return;
+    this.setState({ ask: [...this.state.ask, { from: 'user', text: clean }], askDraft: '', askTyping: true });
+    setTimeout(() => {
+      this.setState({ ask: [...this.state.ask, { from: 'bot', text: this.askReply(clean) }], askTyping: false });
+    }, 700);
+  }
+  closeWiz() {
+    this.setState({ wOpen: false, wStep: 1, wName: '', wNote: '', wTemplate: '', wGoal: 10000, wFund: 0, wPct: 0, wConfirm: false, wGoalSel: {}, wPay: '', wIncome: '', wAnalysing: false, wFindings: [], wRecs: [], wOk: [], wDone: [] });
+  }
+  renderVals() {
+    const money = (n) => '£' + Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const signed = (n) => (n < 0 ? '−' : '+') + money(n);
+    const hidden = this.state.hidden;
+    const mask = '£••,•••.••';
+    const txnData = [
+      { date: '11 Dec', name: 'Northline Rail', cat: 'Business travel · Team card', amt: -212.00, pending: true },
+      { date: '10 Dec', name: 'Harbour & Co Architects', cat: 'Invoice INV-2214 paid', amt: 18500.00, pending: false },
+      { date: '09 Dec', name: 'HMRC', cat: 'VAT payment', amt: -9284.12, pending: false },
+      { date: '08 Dec', name: 'Kestrel Cloud Services', cat: 'Software and subscriptions', amt: -1240.00, pending: false },
+      { date: '05 Dec', name: 'Pinewood Estates', cat: 'Rent and premises', amt: -7800.00, pending: false },
+      { date: '03 Dec', name: 'Orchard Retail Group', cat: 'Invoice INV-2209 paid', amt: 22400.00, pending: false },
+      { date: '28 Nov', name: 'Payroll, November run', cat: '14 employees', amt: -28400.00, pending: false }
+    ];
+    const f = this.state.filter;
+    const txns = txnData
+      .filter((t) => f === 'all' || (f === 'in' ? t.amt > 0 : t.amt < 0))
+      .map((t) => ({
+        date: t.date, name: t.name, cat: t.cat, pending: t.pending,
+        amount: hidden ? '£•••.••' : signed(t.amt),
+        color: t.amt > 0 ? '#1E6B4B' : '#10231F'
+      }));
+    const filters = [['all', 'All'], ['in', 'Money in'], ['out', 'Money out']].map(([id, label]) => ({
+      label, on: f === id,
+      bg: f === id ? '#10231F' : '#fff',
+      fg: f === id ? '#F3EFE3' : '#10231F',
+      pick: () => this.setState({ filter: id })
+    }));
+    const monthData = [
+      ['Jul', 64.2, 52.1], ['Aug', 71.8, 60.4], ['Sep', 58.4, 55.9],
+      ['Oct', 82.6, 63.7], ['Nov', 69.3, 58.2], ['Dec', 40.9, 18.5]
+    ];
+    const months = monthData.map(([name, i, o]) => ({
+      name, inLabel: i.toFixed(1), outLabel: o.toFixed(1),
+      inH: Math.round(i * 1.9), outH: Math.round(o * 1.9)
+    }));
+    const cats = [['Payroll', 28400], ['Suppliers', 16250], ['HMRC', 8900], ['Rent and premises', 7800], ['Software', 2150]];
+    const categories = cats.map(([name, v]) => ({ name, amount: money(v), pct: Math.round(v / 28400 * 100) }));
+    const approvals = this.pendingApprovals().map((p) => {
+      const done = !!this.state.approved[p.id];
+      return {
+        payee: p.payee, detail: p.detail,
+        amount: hidden ? '£•••.••' : money(p.amt),
+        done, open: !done,
+        aria: 'Approve payment to ' + p.payee,
+        approve: () => this.setState({ approved: { ...this.state.approved, [p.id]: true } })
+      };
+    });
+    const open = this.pendingApprovals().filter((p) => !this.state.approved[p.id]);
+    const openTotal = open.reduce((s, p) => s + p.amt, 0);
+    const st = this.state;
+    const potData = this.basePots();
+    const moves = st.potMoves;
+    const moved = Object.values(moves).reduce((a, v) => a + v, 0) + st.newPots.reduce((a, n) => a + n.bal, 0);
+    const potList = potData.map((p) => {
+      const bal = p.bal + (moves[p.id] || 0);
+      const noTake = bal < 1000;
+      const rv = st.wRules[p.id] !== undefined ? st.wRules[p.id] : p.rule;
+      const goalV = st.wGoals[p.id] !== undefined ? st.wGoals[p.id] : p.goal;
+      const ruleText = rv > 0 ? 'Auto-saves ' + rv + '% of invoices paid' : '';
+      const pctNow = Math.min(100, Math.round(bal / goalV * 100));
+      const exOpen = !!st.potExplain[p.id];
+      const bm = hidden ? '£•,•••' : money(bal), gm = hidden ? '£•,•••' : money(goalV);
+      const exText = (rv > 0
+        ? 'Each time a client invoice is paid, ' + rv + '% moves into this pot. For example, when an invoice for £10,000 is paid, ' + money(10000 * rv / 100) + ' is added. '
+        : 'Nothing is added automatically. Money only goes in when you add it yourself. ')
+        + 'It holds ' + bm + ' of its ' + gm + ' goal (' + pctNow + '%). Money in a pot stays in your account but is kept out of your spending balance.';
+      return {
+        explainOpen: exOpen, explainText: exText,
+        explainLabel: exOpen ? 'Hide explanation' : 'Explain this pot',
+        toggleExplain: () => this.setState({ potExplain: { ...this.state.potExplain, [p.id]: !this.state.potExplain[p.id] } }),
+        name: p.name, note: p.note, bal,
+        rule: ruleText, hasRule: ruleText !== '',
+        balance: hidden ? mask : money(bal),
+        goal: hidden ? 'Goal hidden' : 'Goal ' + money(goalV),
+        pct: Math.min(100, Math.round(bal / goalV * 100)),
+        full: bal >= goalV,
+        noTake, takeOpacity: noTake ? 0.4 : 1,
+        addAria: 'Add £1,000 to ' + p.name,
+        takeAria: 'Take £1,000 out of ' + p.name,
+        add: () => this.setState({ potMoves: { ...this.state.potMoves, [p.id]: (this.state.potMoves[p.id] || 0) + 1000 } }),
+        take: () => { if (!noTake) this.setState({ potMoves: { ...this.state.potMoves, [p.id]: (this.state.potMoves[p.id] || 0) - 1000 } }); }
+      };
+    });
+    const mm = (n) => (hidden ? '£•,•••' : money(n));
+    const inflow = 69260;
+    const found = [];
+    this.allPots().forEach((p) => {
+      const monthly = Math.round(inflow * p.rule / 100);
+      const pc = Math.min(100, Math.round(p.bal / p.goal * 100));
+      const review = 'Review ' + p.name;
+      if (p.rule > 0 && p.bal >= p.goal) {
+        found.push({ id: 'full-' + p.id, look: true, title: p.name + ' is full but still taking top-ups', lines: ['Holds ' + mm(p.bal) + ' of its ' + mm(p.goal) + ' goal', 'Auto-save of ' + p.rule + '% adds about ' + mm(monthly) + ' a month'], basis: 'pot balance and goal, and invoices paid averaging ' + mm(inflow) + ' a month from July to November', action: review });
+      } else if (p.id === 'bonus' && p.bal < p.goal) {
+        found.push({ id: 'bonus-short', look: true, title: p.name + ' are ' + mm(p.goal - p.bal) + ' short', lines: ['Holds ' + mm(p.bal) + ' of its ' + mm(p.goal) + ' goal (' + pc + '%)', 'Bonuses are paid with the January payroll'], basis: 'pot balance, goal and the date on the pot', action: review });
+      } else if (p.rule === 0 && p.bal < p.goal) {
+        found.push({ id: 'norule-' + p.id, look: true, title: p.name + ' has no auto-save', lines: ['Holds ' + mm(p.bal) + ' of its ' + mm(p.goal) + ' goal (' + pc + '%)', 'Money only goes in when you add it yourself'], basis: 'pot balance, goal and auto-save rule', action: review });
+      } else if (p.rule > 0 && p.bal < p.goal) {
+        const left = p.goal - p.bal;
+        const months = Math.ceil(left / monthly);
+        found.push({ id: 'pace-' + p.id, look: false, title: p.name + ' reaches its goal in about ' + months + (months === 1 ? ' month' : ' months'), lines: [mm(left) + ' to go at about ' + mm(monthly) + ' a month', 'Auto-save of ' + p.rule + '% of each invoice paid'], basis: 'pot balance and goal, and invoices paid averaging ' + mm(inflow) + ' a month from July to November', action: '' });
+      }
+    });
+    const dueTotal = 1240 + 28400 + 3412.75;
+    const balNow = 214860.42 - moved;
+    found.push({ id: 'cover', look: balNow < dueTotal, title: balNow < dueTotal ? 'Payments due this month may not be covered' : 'Payments due this month are covered', lines: ['3 payments due by 31 Dec total ' + mm(dueTotal), 'Your balance is ' + mm(balNow)], basis: 'your Coming up list and your current balance', action: '' });
+    found.sort((a, b) => (b.look ? 1 : 0) - (a.look ? 1 : 0));
+    const dismissedCount = found.filter((f) => st.insightDismissed[f.id]).length;
+    const insights = found.filter((f) => !st.insightDismissed[f.id]).map((f) => ({
+      title: f.title, basis: f.basis,
+      lines: f.lines.map((t) => ({ t })),
+      tone: f.look ? 'Worth a look' : 'On track',
+      bg: f.look ? '#F1ECDB' : '#E3F0E9', fg: f.look ? '#5E4E1F' : '#1E6B4B',
+      hasAction: f.action !== '', action: f.action,
+      go: () => this.setState({ wOpen: true, wStep: 2, wPath: 'manage' }),
+      dismissAria: 'Dismiss: ' + f.title,
+      dismiss: () => this.setState({ insightDismissed: { ...this.state.insightDismissed, [f.id]: true } })
+    }));
+    const tpl = this.wizTemplates();
+    const step = st.wStep, path = st.wPath;
+    const rowsFor = (p) => {
+      const rv = st.wRules[p.id] !== undefined ? st.wRules[p.id] : p.rule;
+      const gv = st.wGoals[p.id] !== undefined ? st.wGoals[p.id] : p.goal;
+      return {
+        name: p.name, balance: hidden ? mask : money(p.bal + (moves[p.id] || 0)),
+        goal: money(gv), rule: rv + '%',
+        goalDown: () => this.setState({ wGoals: { ...this.state.wGoals, [p.id]: Math.max(1000, gv - 1000) } }),
+        goalUp: () => this.setState({ wGoals: { ...this.state.wGoals, [p.id]: Math.min(500000, gv + 1000) } }),
+        ruleDown: () => this.setState({ wRules: { ...this.state.wRules, [p.id]: Math.max(0, rv - 1) } }),
+        ruleUp: () => this.setState({ wRules: { ...this.state.wRules, [p.id]: Math.min(20, rv + 1) } }),
+        goalDownAria: 'Decrease goal for ' + p.name, goalUpAria: 'Increase goal for ' + p.name,
+        ruleDownAria: 'Decrease auto-save for ' + p.name, ruleUpAria: 'Increase auto-save for ' + p.name
+      };
+    };
+    const askList = st.ask.slice(-6).map((m) => ({
+      text: m.text, align: m.from === 'user' ? 'flex-end' : 'flex-start',
+      bg: m.from === 'user' ? '#10231F' : '#EDF0EC', fg: m.from === 'user' ? '#F3EFE3' : '#10231F'
+    }));
+    if (st.askTyping) askList.push({ text: 'Assistant is typing…', align: 'flex-start', bg: '#EDF0EC', fg: '#4F605A' });
+    const titleSets = {
+      new: { 2: 'Set up your pot', 3: 'Check and confirm', 4: 'Your pot is ready' },
+      manage: { 2: 'Manage your pots' },
+      review: { 2: 'Your goals', 3: st.wAnalysing ? 'Reviewing your business' : 'What I found', 4: 'How pots can help', 5: 'Check and confirm', 6: 'Your plan is in place' }
+    };
+    const total = path === 'review' ? 5 : 3;
+    const num = (key, min, max, stepBy) => ({
+      down: () => this.setState({ [key]: Math.max(min, this.state[key] - stepBy) }),
+      up: () => this.setState({ [key]: Math.min(max, this.state[key] + stepBy) })
+    });
+    const gN = num('wGoal', 1000, 500000, 1000), fN = num('wFund', 0, 50000, 500), pN = num('wPct', 0, 20, 1);
+    // review path
+    const goalSel = st.wGoalSel;
+    const goalCount = Object.keys(goalSel).filter((k) => goalSel[k]).length;
+    const goalsReady = goalCount > 0 && st.wPay !== '' && st.wIncome !== '';
+    const optList = (labels, key) => Object.keys(labels).map((k) => ({
+      label: labels[k], on: st[key] === k,
+      bg: st[key] === k ? '#10231F' : '#fff', fg: st[key] === k ? '#F3EFE3' : '#10231F',
+      pick: () => this.setState({ [key]: k })
+    }));
+    const monthsText = (remaining, monthly) => {
+      if (remaining <= 0) return 'at its goal straight away';
+      const n = Math.ceil(remaining / monthly);
+      return n > 36 ? 'in more than 3 years' : 'in about ' + n + (n === 1 ? ' month' : ' months');
+    };
+    const recView = st.wRecs.map((r, i) => {
+      const monthly = Math.round(inflow * r.pct / 100);
+      const remaining = r.kind === 'new' ? r.goal - r.start : r.goal - r.bal - r.add;
+      const parts = [];
+      if (r.showAdd) parts.push('Paying in ' + mm(r.add) + ' now leaves ' + mm(Math.max(0, remaining)) + ' still to find before the January payroll.');
+      if (r.showPct) {
+        if (r.pct > 0) parts.push('Adds about ' + mm(monthly) + ' a month from invoices paid, reaching the goal ' + monthsText(remaining, monthly) + '.');
+        else if (r.pctOld > 0) parts.push('Stops about ' + mm(inflow * r.pctOld / 100) + ' a month going into the pot. It stays in your spending balance instead.');
+        else parts.push('No automatic saving. Money only goes in when you add it.');
+      }
+      if (r.kind === 'new' && r.start > 0) parts.push(mm(r.start) + ' moves from your account today.');
+      const fields = [];
+      const add = (label, value, key, min, max, stepBy, what) => fields.push({
+        label, value,
+        down: () => this.patchRec(i, { [key]: Math.max(min, this.state.wRecs[i][key] - stepBy) }),
+        up: () => this.patchRec(i, { [key]: Math.min(max, this.state.wRecs[i][key] + stepBy) }),
+        downAria: 'Decrease ' + what + ' for ' + r.name, upAria: 'Increase ' + what + ' for ' + r.name
+      });
+      if (r.showGoal) add('Goal', money(r.goal), 'goal', 1000, 500000, 1000, 'goal');
+      if (r.showStart) add('Start with', money(r.start), 'start', 0, 50000, 500, 'start amount');
+      if (r.showAdd) add('Pay in now', money(r.add), 'add', 0, 50000, 500, 'amount to pay in');
+      if (r.showPct) add('Auto-save', r.pct + '%', 'pct', 0, 20, 1, 'auto-save');
+      return {
+        cid: 'wiz-rec-' + i, name: r.name, tag: r.tag, enabled: r.enabled, dim: r.enabled ? 1 : 0.45,
+        tagBg: r.kind === 'new' ? '#E3F0E9' : '#F1ECDB', tagFg: r.kind === 'new' ? '#1E5A40' : '#5E4E1F',
+        why: r.why.map((t) => ({ t })), effect: parts.join(' '), fields,
+        toggle: () => this.patchRec(i, { enabled: !r.enabled })
+      };
+    });
+    const picked = st.wRecs.filter((r) => r.enabled);
+    const moveRev = picked.reduce((a, r) => a + (r.kind === 'new' ? r.start : r.add), 0);
+    const reviewRows = picked.map((r) => {
+      const bits = [];
+      if (r.kind === 'new') bits.push(mm(r.goal) + ' goal', mm(r.start) + ' now');
+      if (r.showAdd) bits.push(mm(r.add) + ' paid in now');
+      if (r.showPct) bits.push(r.pct > 0 ? r.pct + '% auto-save' : 'auto-save off');
+      return { label: r.name + (r.kind === 'new' ? ' (new pot)' : ''), value: bits.join(' · ') };
+    });
+    const moveNow = path === 'review' ? moveRev : st.wFund;
+    const wiz = {
+      insights, noInsights: insights.length === 0,
+      hasDismissed: dismissedCount > 0,
+      restoreLabel: 'Show ' + dismissedCount + ' dismissed',
+      restoreInsights: () => this.setState({ insightDismissed: {} }),
+      wOpen: st.wOpen,
+      wTitle: step === 1 ? 'What would you like to do?' : (titleSets[path][step] || ''),
+      showProg: path !== 'manage' && step >= 2,
+      prog: Array.from({ length: total }, (_, i) => ({ bg: i < step - 1 ? '#D4BC84' : '#34504A' })),
+      progLabel: 'Step ' + (step - 1) + ' of ' + total,
+      isChoose: step === 1,
+      isDetails: step === 2 && path === 'new',
+      isManage: step === 2 && path === 'manage',
+      isGoals: step === 2 && path === 'review',
+      isAnalysing: step === 3 && path === 'review' && st.wAnalysing,
+      isFindings: step === 3 && path === 'review' && !st.wAnalysing,
+      isPlan: step === 4 && path === 'review',
+      isConfirm: (path === 'new' && step === 3) || (path === 'review' && step === 5),
+      isDone: (path === 'new' && step === 4) || (path === 'review' && step === 6),
+      openWiz: () => this.setState({ wOpen: true, wStep: 1 }),
+      closeWiz: () => this.closeWiz(),
+      startNew: () => this.setState({ wPath: 'new', wStep: 2 }),
+      startManage: () => this.setState({ wPath: 'manage', wStep: 2 }),
+      startReview: () => this.setState({ wPath: 'review', wStep: 2 }),
+      goChoose: () => this.setState({ wStep: 1 }),
+      goGoals: () => this.setState({ wStep: 2 }),
+      goPlan: () => this.setState({ wStep: 4 }),
+      goFindings: () => {
+        this.setState({ wStep: 3, wAnalysing: true, wFindings: [], wRecs: [], wOk: [] });
+        setTimeout(() => {
+          if (!this.state.wOpen || !this.state.wAnalysing) return;
+          const res = this.analyse();
+          this.setState({ wFindings: res.findings, wRecs: res.recs, wOk: res.ok, wAnalysing: false });
+        }, 1800);
+      },
+      goConfirm: () => this.setState({ wStep: path === 'review' ? 5 : 3 }),
+      goalList: this.goalDefs().map((g) => ({
+        label: g.label, desc: g.desc, on: !!goalSel[g.id],
+        bg: goalSel[g.id] ? '#F1ECDB' : '#fff', border: goalSel[g.id] ? '#B39A58' : '#CBD3CE',
+        pick: () => this.setState({ wGoalSel: { ...this.state.wGoalSel, [g.id]: !this.state.wGoalSel[g.id] } })
+      })),
+      payOpts: optList(this.payLabels(), 'wPay'),
+      incOpts: optList(this.incLabels(), 'wIncome'),
+      noGoals: !goalsReady,
+      goalsOpacity: goalsReady ? 1 : 0.4,
+      goalsHint: goalsReady ? '' : 'Choose a goal and answer both questions',
+      loadSteps: [{ t: 'Reading six months of money in and out' }, { t: 'Looking at payroll, rent and tax payments' }, { t: 'Comparing your pots with your goals' }],
+      findings: st.wFindings.map((f) => ({ title: f.title, lines: f.lines.map((t) => ({ t })) })),
+      recs: recView,
+      hasRecs: st.wRecs.length > 0,
+      noRecs: st.wRecs.length === 0,
+      noPick: picked.length === 0,
+      pickOpacity: picked.length === 0 ? 0.4 : 1,
+      hasOk: st.wOk.length > 0,
+      okList: st.wOk.map((t) => ({ t })),
+      chipList: Object.keys(tpl).map((k) => ({
+        label: tpl[k].name, on: st.wTemplate === k,
+        bg: st.wTemplate === k ? '#10231F' : '#fff', fg: st.wTemplate === k ? '#F3EFE3' : '#10231F',
+        pick: () => this.setState({ wTemplate: k, wName: tpl[k].name, wNote: tpl[k].note, wGoal: tpl[k].goal })
+      })),
+      wName: st.wName, wNote: st.wNote,
+      onName: (e) => this.setState({ wName: e.target.value, wTemplate: '' }),
+      onNote: (e) => this.setState({ wNote: e.target.value }),
+      fields: [
+        { label: 'Goal', value: money(st.wGoal), help: 'The amount you want the pot to reach', down: gN.down, up: gN.up, downAria: 'Decrease goal', upAria: 'Increase goal' },
+        { label: 'Start with', value: money(st.wFund), help: 'Moved from your account today', down: fN.down, up: fN.up, downAria: 'Decrease start amount', upAria: 'Increase start amount' },
+        { label: 'Auto-save', value: st.wPct + '%', help: 'Of each invoice paid. 0% turns it off', down: pN.down, up: pN.up, downAria: 'Decrease auto-save', upAria: 'Increase auto-save' }
+      ],
+      noContinue: st.wName.trim() === '',
+      continueOpacity: st.wName.trim() === '' ? 0.4 : 1,
+      manageRows: potData.map(rowsFor),
+      confirmRows: path === 'review' ? reviewRows : [
+        { label: 'Pot name', value: st.wName.trim() },
+        { label: 'What it is for', value: st.wNote.trim() || 'Not set' },
+        { label: 'Goal', value: money(st.wGoal) },
+        { label: 'Start with', value: money(st.wFund) },
+        { label: 'Auto-save', value: st.wPct > 0 ? st.wPct + '% of each invoice paid' : 'Off' }
+      ],
+      totalNow: money(moveNow),
+      balAfter: hidden ? mask : money(214860.42 - moved - moveNow),
+      wConfirm: st.wConfirm,
+      toggleConfirm: () => this.setState({ wConfirm: !this.state.wConfirm }),
+      noCreate: !st.wConfirm,
+      createOpacity: st.wConfirm ? 1 : 0.4,
+      confirmBack: () => this.setState({ wStep: path === 'review' ? 4 : 2, wConfirm: false }),
+      confirmGoLabel: path === 'review' ? 'Apply my plan' : 'Create pot',
+      confirmGo: () => {
+        const c = this.state;
+        if (!c.wConfirm) return;
+        if (c.wPath === 'new') {
+          this.setState({
+            newPots: c.newPots.concat([{ id: 'pot-' + c.newPots.length, name: c.wName.trim(), note: c.wNote.trim(), bal: c.wFund, goal: c.wGoal, rule: c.wPct }]),
+            wDone: ['Created ' + c.wName.trim() + ' with ' + mm(c.wFund) + (c.wPct > 0 ? ' and ' + c.wPct + '% auto-save' : '')],
+            wStep: 4, wConfirm: false
+          });
+          return;
+        }
+        const newPots = c.newPots.slice(), rules = { ...c.wRules }, mv = { ...c.potMoves }, lines = [];
+        c.wRecs.filter((r) => r.enabled).forEach((r) => {
+          if (r.kind === 'new') {
+            newPots.push({ id: 'pot-' + newPots.length, name: r.name, note: r.note, bal: r.start, goal: r.goal, rule: r.pct });
+            lines.push('Created ' + r.name + ' with ' + mm(r.start) + ' and ' + r.pct + '% auto-save');
+          } else {
+            if (r.showPct) { rules[r.potId] = r.pct; lines.push(r.name + ': auto-save ' + (r.pct > 0 ? 'set to ' + r.pct + '%' : 'turned off')); }
+            if (r.showAdd && r.add > 0) { mv[r.potId] = (mv[r.potId] || 0) + r.add; lines.push(r.name + ': ' + mm(r.add) + ' paid in'); }
+          }
+        });
+        this.setState({ newPots, wRules: rules, potMoves: mv, wDone: lines, wStep: 6, wConfirm: false });
+      },
+      doneLine: path === 'review' ? 'Your plan has been applied. Your pots below are up to date.' : 'Your pot has been created. It now appears in your Pots.',
+      doneRows: st.wDone.map((t) => ({ t })),
+      askChips: ['Explain my pots', 'What is a pot?', 'How does auto-save work?', 'How much should I save for tax?'].map((label) => ({ label, pick: () => this.ask(label) })),
+      hasAsk: askList.length > 0,
+      askMsgs: askList,
+      askDraft: st.askDraft,
+      onAskDraft: (e) => this.setState({ askDraft: e.target.value }),
+      onAskKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.ask(this.state.askDraft); } },
+      askSend: () => this.ask(this.state.askDraft)
+    };
+    const potsSum = potList.reduce((s, p) => s + p.bal, 0);
+    return {
+      ...wiz,
+      pots: potList,
+      potsTotal: hidden ? mask : money(potsSum),
+      balance: hidden ? mask : money(214860.42 - moved),
+      available: hidden ? mask : money(264860.42 - moved),
+      hideText: hidden ? 'Show' : 'Hide',
+      hideLabel: hidden ? 'Show balances' : 'Hide balances',
+      toggleHide: () => this.setState({ hidden: !this.state.hidden }),
+      pendingLabel: open.length === 0 ? 'All clear' : open.length + ' waiting',
+      approvals,
+      heroStats: [
+        { label: 'Money in this month', value: hidden ? mask : money(40900) },
+        { label: 'Money out this month', value: hidden ? mask : money(18536.12) },
+        { label: 'Awaiting approval', value: hidden ? mask : money(openTotal) },
+        { label: 'Overdraft used', value: '£0.00' }
+      ],
+      actions: [
+        { label: 'Pay a supplier', icon: 'M4 8h14m-4-4 4 4-4 4M20 16H6m4 4-4-4 4-4' },
+        { label: 'Upload bulk payment', icon: 'M12 16V5m-4 4 4-4 4 4M5 19h14' },
+        { label: 'Team and cards', icon: 'M3 6h18v12H3zM3 10h18' },
+        { label: 'Statements and VAT', icon: 'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6' }
+      ],
+      months, categories, filters, txns,
+      linked: [
+        { name: 'Business Reserve', note: '3.80% AER variable', amount: hidden ? mask : money(85000) },
+        { name: 'Business Credit Card', note: '£15,000 limit · Statement due 22 Dec', amount: hidden ? mask : '−' + money(3412.75) }
+      ],
+      upcoming: [
+        { day: '15', name: 'Kestrel Cloud Services', kind: 'Direct Debit', amount: hidden ? '£•••.••' : money(1240) },
+        { day: '22', name: 'Payroll, December run', kind: 'Scheduled · 14 employees', amount: hidden ? '£•••.••' : money(28400) },
+        { day: '31', name: 'Business Credit Card', kind: 'Scheduled payment', amount: hidden ? '£•••.••' : money(3412.75) }
+      ],
+      benefits: [
+        { title: 'Dual authorisation and team roles', text: 'Set limits and approvers for every person who can move money.' },
+        { title: 'International payments', text: 'Send and receive in over 30 currencies with a fixed, published fee.' },
+        { title: 'Business cards for your team', text: 'Issue up to 10 debit cards with spending limits you control.' },
+        { title: 'Accounting software sync', text: 'Send transactions straight to your bookkeeping package each day.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
