@@ -43,9 +43,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <div style="display:flex;flex-direction:column;gap:4px">
 <span style="font-size:13px;color:#4F605A">Friday 11 December 2026</span>
 <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:46px;line-height:1.05">Good morning, Ms Harlow</h1>
-<span style="font-size:14px;color:#4F605A">Calloway &amp; Finch Studio Ltd · Director · Full access</span>
+<span style="font-size:14px;color:#4F605A">Calloway &amp; Finch Studio Ltd</span>
 </div>
-<span style="font-size:13px;color:#4F605A">Last signed in today at 08:42</span>
 </div>
 
 <!-- hero -->
@@ -61,7 +60,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:72px;line-height:1;font-variant-numeric:tabular-nums">{{balance}}</span>
 <button onClick="{{toggleHide}}" aria-label="{{hideLabel}}" style="min-height:44px;min-width:44px;border-radius:22px;border:1px solid #4A6058;background:transparent;color:#F3EFE3;font-size:13px;padding:0 16px;cursor:pointer">{{hideText}}</button>
 </div>
-<span style="font-size:14px;color:#C9D3CE;font-variant-numeric:tabular-nums">{{available}} available to spend, including your £50,000 arranged overdraft</span>
+<span style="font-size:14px;color:#C9D3CE;font-variant-numeric:tabular-nums">{{available}} available</span>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px 40px;border-top:1px solid #2F443D;padding-top:20px">
 <sc-for list="{{heroStats}}" as="s" hint-placeholder-count="4">
@@ -113,7 +112,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Needs your approval</h2>
 <span style="font-size:13px;font-weight:500;padding:4px 12px;border-radius:14px;background:#F1ECDB;color:#5E4E1F">{{pendingLabel}}</span>
 </div>
-<span style="font-size:13px;color:#4F605A">Payments over £2,500 need a second approver. You can't approve a payment you raised.</span>
 <div style="display:flex;flex-direction:column">
 <sc-for list="{{approvals}}" as="p" hint-placeholder-count="3">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0;border-top:1px solid #E1E6E2">
@@ -134,7 +132,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
 <div style="display:flex;flex-direction:column;gap:2px">
 <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Pots</h2>
-<span style="font-size:13px;color:#4F605A">Set money aside for tax, payroll and plans. It stays in your account but is kept out of your spending balance.</span>
 </div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
 <span style="font-size:14px;font-weight:500;font-variant-numeric:tabular-nums">{{potsTotal}} in pots</span>
@@ -149,7 +146,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A2B" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
 <span style="font-size:15px;font-weight:600">Things to look at</span>
 <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border-radius:10px;background:#F1ECDB;color:#5E4E1F">AI assistant</span>
-<span style="font-size:13px;color:#4F605A">Read-only. It looks at your account but never changes a pot.</span>
 </div>
 <sc-for list="{{insights}}" as="i" hint-placeholder-count="3">
 <div style="border:1px solid #DCE2DE;border-radius:16px;padding:16px 18px;background:#fff;display:flex;flex-direction:column;gap:10px">
@@ -174,14 +170,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <sc-for list="{{pots}}" as="p" hint-placeholder-count="4">
 <div style="border:1px solid #DCE2DE;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;background:#F7F8F5">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:600">{{p.name}}</span><span style="font-size:13px;color:#4F605A">{{p.note}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:600">{{p.name}}</span></div>
 <sc-if value="{{p.full}}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:12px;padding:3px 10px;border-radius:12px;background:#E3F0E9;color:#1E6B4B">Goal reached</span></sc-if>
 </div>
 <span style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums">{{p.balance}}</span>
 <sc-if value="{{p.hasRule}}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:12px;padding:3px 10px;border-radius:12px;background:#E9EDE9;color:#33443F">{{p.rule}}</span></sc-if>
 <div style="display:flex;flex-direction:column;gap:6px">
 <div style="height:8px;border-radius:4px;background:#E1E6E2"><div style="height:8px;border-radius:4px;background:#B39A58;width:{{p.pct}}%"></div></div>
-<div style="display:flex;justify-content:space-between;font-size:12px;color:#4F605A;font-variant-numeric:tabular-nums"><span>{{p.pct}}% of goal</span><span>{{p.goal}}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#4F605A;font-variant-numeric:tabular-nums"><span>{{p.pct}}%</span><span>{{p.goal}}</span></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <button onClick="{{p.add}}" aria-label="{{p.addAria}}" style="flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:22px;border:none;background:#10231F;color:#F3EFE3;font-size:14px;font-weight:500;cursor:pointer">Add £1,000</button>
@@ -205,7 +201,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <div style="display:flex;gap:16px;font-size:12px;color:#4F605A">
 <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#10231F"></span>In</span>
 <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#C2A961"></span>Out</span>
-<span>£ thousands</span>
+<span>£k</span>
 </div>
 </div>
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:210px;border-bottom:1px solid #D5DCD7">
@@ -228,7 +224,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <div style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #D5DCD7;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-direction:column;gap:2px">
 <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Where it went</h2>
-<span style="font-size:13px;color:#4F605A">Last 30 days · £63,500.00 paid out</span>
+<span style="font-size:13px;color:#4F605A">Last 30 days</span>
 </div>
 <sc-for list="{{categories}}" as="c" hint-placeholder-count="5">
 <div style="display:flex;flex-direction:column;gap:6px">
@@ -255,14 +251,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <span style="flex:0 0 56px;font-size:13px;color:#4F605A">{{t.date}}</span>
 <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px">
 <span style="font-size:15px;font-weight:500">{{t.name}}</span>
-<span style="font-size:13px;color:#4F605A">{{t.cat}}</span>
 </div>
 <sc-if value="{{t.pending}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;padding:3px 10px;border-radius:12px;background:#F1ECDB;color:#5E4E1F">Pending</span></sc-if>
 <span style="flex:0 0 120px;text-align:right;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:{{t.color}}">{{t.amount}}</span>
 </div>
 </sc-for>
 </div>
-<a href="#overview" style="font-size:14px;font-weight:500">View all transactions, statements and VAT reports</a>
+<a href="#overview" style="font-size:14px;font-weight:500">View all transactions</a>
 </div>
 </div>
 
@@ -273,7 +268,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600">Business accounts</h2>
 <sc-for list="{{linked}}" as="l" hint-placeholder-count="3">
 <div style="display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #E1E6E2">
-<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:500">{{l.name}}</span><span style="font-size:13px;color:#4F605A">{{l.note}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:500">{{l.name}}</span></div>
 <span style="font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap">{{l.amount}}</span>
 </div>
 </sc-for>
@@ -284,7 +279,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <sc-for list="{{upcoming}}" as="u" hint-placeholder-count="3">
 <div style="display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid #E1E6E2">
 <div style="flex:none;width:48px;text-align:center;display:flex;flex-direction:column"><span style="font-size:20px;font-weight:600;font-family:'Cormorant Garamond',serif;line-height:1">{{u.day}}</span><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4F605A">Dec</span></div>
-<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">{{u.name}}</span><span style="font-size:13px;color:#4F605A">{{u.kind}}</span></div>
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">{{u.name}}</span></div>
 <span style="font-size:15px;font-variant-numeric:tabular-nums">{{u.amount}}</span>
 </div>
 </sc-for>
@@ -293,18 +288,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B39A
 <div style="background:#10231F;color:#F3EFE3;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
 <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#E4D3A0">Your Business Premier benefits</h2>
 <sc-for list="{{benefits}}" as="b" hint-placeholder-count="4">
-<div style="display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:1px solid #2F443D"><span style="font-size:15px;font-weight:500">{{b.title}}</span><span style="font-size:13px;color:#C9D3CE;line-height:1.45">{{b.text}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:1px solid #2F443D"><span style="font-size:15px;font-weight:500">{{b.title}}</span></div>
 </sc-for>
 <div style="background:#1B342E;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px">
 <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#D4BC84">Your relationship director</span>
 <span style="font-size:16px;font-weight:500">Imogen Fairweather</span>
-<span style="font-size:13px;color:#C9D3CE">Business Banking · Monday to Friday, 08:00 to 18:00</span>
 </div>
 </div>
 </div>
 </div>
 
-<p style="margin:0;font-size:12px;color:#4F605A;line-height:1.5;max-width:720px">Halden &amp; Rowe is a fictional bank and Calloway &amp; Finch Studio Ltd is a fictional company. Every name, balance and transaction on this page is sample data for a design example.</p>
+<p style="margin:0;font-size:12px;color:#4F605A;line-height:1.5;max-width:720px">Fictional bank and company. All data is sample data.</p>
 </div>
 
 <!-- pots wizard -->
@@ -794,6 +788,7 @@ class Component extends DCLogic {
     const f = this.state.filter;
     const txns = txnData
       .filter((t) => f === 'all' || (f === 'in' ? t.amt > 0 : t.amt < 0))
+      .slice(0, 5)
       .map((t) => ({
         date: t.date, name: t.name, cat: t.cat, pending: t.pending,
         amount: hidden ? '£•••.••' : signed(t.amt),
@@ -887,14 +882,14 @@ class Component extends DCLogic {
     const dismissedCount = found.filter((f) => st.insightDismissed[f.id]).length;
     const insights = found.filter((f) => !st.insightDismissed[f.id]).map((f) => ({
       title: f.title, basis: f.basis,
-      lines: f.lines.map((t) => ({ t })),
+      lines: f.lines.slice(0, 1).map((t) => ({ t })),
       tone: f.look ? 'Worth a look' : 'On track',
       bg: f.look ? '#F1ECDB' : '#E3F0E9', fg: f.look ? '#5E4E1F' : '#1E6B4B',
       hasAction: f.action !== '', action: f.action,
       go: () => this.setState({ wOpen: true, wStep: 2, wPath: 'manage' }),
       dismissAria: 'Dismiss: ' + f.title,
       dismiss: () => this.setState({ insightDismissed: { ...this.state.insightDismissed, [f.id]: true } })
-    }));
+    })).slice(0, 2);
     const tpl = this.wizTemplates();
     const step = st.wStep, path = st.wPath;
     const rowsFor = (p) => {
